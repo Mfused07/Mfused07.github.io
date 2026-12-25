@@ -5,7 +5,8 @@ const isActive = (_path: string) => false;
 
 const nav = [
   { href: '/#work', label: 'Work' },
-  { href: '/#project', label: 'AccessPeek' },
+  { href: '/#project', label: 'Projects' },
+  { href: '/#oss', label: 'Open source' },
   { href: '/#experience', label: 'Experience' },
   { href: '/#credentials', label: 'Credentials' },
   { href: '/#contact', label: 'Contact' },
@@ -30,7 +31,7 @@ const nav = [
           <a
             href={n.href}
             aria-current={isActive(n.href) ? 'page' : undefined}
-            class={`nav-link px-2 py-1 rounded transition-colors ${i > 0 && i < nav.length - 1 ? 'hidden md:inline' : ''} ${
+            class={`nav-link px-2 py-1 rounded transition-colors ${i > 0 && i < nav.length - 1 ? 'hidden lg:inline' : ''} ${
               isActive(n.href) ? 'text-fg' : 'text-muted hover:text-fg'
             }`}
           >

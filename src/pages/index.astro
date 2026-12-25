@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Portrait from '../components/Portrait.astro';
-import { SITE, STATS, CASES, TIMELINE, TOOLS, CERT, CERT_SAA, EDUCATION, PROJECT, WRITING, PUBLICATION, IN_PROGRESS } from '../lib/site';
+import { SITE, STATS, CASES, TIMELINE, TOOLS, CERT, CERT_SAA, EDUCATION, PROJECT, TOOL, OSS, WRITING, PUBLICATION, IN_PROGRESS } from '../lib/site';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -121,7 +121,7 @@ const jsonLd = {
     </section>
 
     <section class="pt-16 sm:pt-24" aria-labelledby="project">
-      <SectionHeading index="02" title="Built solo" id="project" href={PROJECT.url} linkLabel="accesspeek.com" />
+      <SectionHeading index="02" title="Built solo" id="project" href={SITE.github} linkLabel="github" count={2} />
       <article class="reveal panel relative p-6 sm:p-8">
         <span class="absolute left-0 top-8 bottom-8 w-[2px] bg-accent" aria-hidden="true"></span>
         <div class="flex items-center gap-2.5 mb-3 font-mono text-xs text-faint flex-wrap">
@@ -143,10 +143,49 @@ const jsonLd = {
           <a href={PROJECT.url} target="_blank" rel="noopener" class="btn-primary">Try AccessPeek <span aria-hidden="true">↗</span></a>
         </div>
       </article>
+      <article class="reveal panel relative p-6 sm:p-8 mt-4">
+        <span class="absolute left-0 top-8 bottom-8 w-[2px] bg-accent" aria-hidden="true"></span>
+        <div class="flex items-center gap-2.5 mb-3 font-mono text-xs text-faint flex-wrap">
+          <span class="chip">Open source · MIT</span>
+          <span class="status" data-status="Patched">v0.1.0 released</span>
+        </div>
+        <h3 class="text-2xl sm:text-3xl font-semibold text-fg tracking-tight">
+          <a href={TOOL.url} target="_blank" rel="noopener" class="hover:text-accent transition-colors">{TOOL.name}</a>
+        </h3>
+        <p class="mt-1 font-mono text-xs text-accent">{TOOL.tagline}</p>
+        <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">{TOOL.summary}</p>
+        <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Highlights">
+          {TOOL.highlights.map((h) => <li class="chip normal-case tracking-normal text-fg">{h}</li>)}
+        </ul>
+        <ul class="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-2xs text-faint" aria-label="Stack">
+          {TOOL.stack.map((t) => <li>{t}</li>)}
+        </ul>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={TOOL.url} target="_blank" rel="noopener" class="btn-primary">View on GitHub <span aria-hidden="true">↗</span></a>
+          <a href={TOOL.release} target="_blank" rel="noopener" class="btn-ghost">v0.1.0 release <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="pt-16 sm:pt-24" aria-labelledby="oss">
+      <SectionHeading index="03" title="Open source" id="oss" count={OSS.length} />
+      <ul class="border-t border-line">
+        {
+          OSS.map((o) => (
+            <li class="reveal border-b border-line">
+              <a href={o.url} target="_blank" rel="noopener" class="group flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 py-4">
+                <span class="font-mono text-xs text-faint sm:w-80 shrink-0 truncate">{o.repo}</span>
+                <span class="text-sm sm:text-base text-fg group-hover:text-accent transition-colors flex-1">{o.title}</span>
+                <span class="font-mono text-2xs text-faint">{o.kind} · in review</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
     <section class="pt-16 sm:pt-24" aria-labelledby="writing">
-      <SectionHeading index="03" title="Writing" id="writing" href={SITE.medium} linkLabel="medium" count={WRITING.length} />
+      <SectionHeading index="04" title="Writing" id="writing" href={SITE.medium} linkLabel="medium" count={WRITING.length} />
       <ul class="border-t border-line">
         {
           WRITING.map((w) => (
@@ -163,7 +202,7 @@ const jsonLd = {
     </section>
 
     <section class="pt-16 sm:pt-24" aria-labelledby="experience">
-      <SectionHeading index="04" title="Experience" id="experience" />
+      <SectionHeading index="05" title="Experience" id="experience" />
       <div class="reveal mb-8 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
         <div>
           <span class="text-lg font-semibold text-fg">{SITE.employer}</span>
@@ -195,7 +234,7 @@ const jsonLd = {
     </section>
 
     <section class="pt-16 sm:pt-24" aria-labelledby="toolbox">
-      <SectionHeading index="05" title="Toolbox" id="toolbox" />
+      <SectionHeading index="06" title="Toolbox" id="toolbox" />
       <div class="space-y-6">
         {
           TOOLS.map((t) => (
@@ -213,7 +252,7 @@ const jsonLd = {
     </section>
 
     <section class="pt-16 sm:pt-24" aria-labelledby="credentials">
-      <SectionHeading index="06" title="Credentials" id="credentials" />
+      <SectionHeading index="07" title="Credentials" id="credentials" />
       <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-line border border-line rounded-md overflow-hidden">
         <div class="reveal bg-bg p-6">
           <div class="label mb-4">certifications</div>
@@ -256,7 +295,7 @@ const jsonLd = {
     </section>
 
     <section class="pt-16 sm:pt-24" aria-labelledby="contact">
-      <SectionHeading index="07" title="Contact" id="contact" />
+      <SectionHeading index="08" title="Contact" id="contact" />
       <div class="reveal panel p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         <div>
           <div class="text-lg font-semibold text-fg mb-1">Happy to talk infrastructure, SRE and platform engineering.</div>

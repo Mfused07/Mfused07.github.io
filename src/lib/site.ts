@@ -177,6 +177,49 @@ export const PROJECT = {
   stack: ['Next.js', 'TypeScript', 'Supabase', 'Vercel', 'Headless browser scanning'],
 };
 
+export const TOOL = {
+  name: 'tf-pin-check',
+  url: 'https://github.com/Mfused07/tf-pin-check',
+  release: 'https://github.com/Mfused07/tf-pin-check/releases/tag/v0.1.0',
+  tagline: 'Open-source Go CLI and GitHub Action that fails a PR when Terraform versions, providers or modules are not pinned.',
+  summary: 'Loose constraints like a provider with no version or a git module with no ref let new upstream releases slip into infrastructure unreviewed. tf-pin-check scans Terraform code and lockfiles statically, flags each unpinned spot with a rule ID, and blocks the merge until it is fixed.',
+  highlights: ['14 rules', 'Text, JSON and SARIF output', 'GitHub Action and pre-commit hook', 'Release binaries with build provenance', 'SHA-pinned CI'],
+  stack: ['Go', 'HCL parser', 'GitHub Actions', 'GoReleaser', 'SARIF / code scanning'],
+};
+
+export const OSS: { repo: string; title: string; url: string; kind: string }[] = [
+  {
+    repo: 'hashicorp/terraform-provider-aws',
+    title: 'aws_grafana_workspace: add ip_address_type for dual-stack workspaces',
+    url: 'https://github.com/hashicorp/terraform-provider-aws/pull/52041',
+    kind: 'Feature · acceptance tested',
+  },
+  {
+    repo: 'kubernetes-sigs/external-dns',
+    title: 'Pod source: support set-identifier and Route 53 routing-policy annotations',
+    url: 'https://github.com/kubernetes-sigs/external-dns/pull/7097',
+    kind: 'Feature',
+  },
+  {
+    repo: 'terraform-aws-modules/terraform-aws-elasticache',
+    title: 'Support write-only auth_token so the Redis password never lands in state',
+    url: 'https://github.com/terraform-aws-modules/terraform-aws-elasticache/pull/84',
+    kind: 'Feature',
+  },
+  {
+    repo: 'terraform-aws-modules/terraform-aws-alb',
+    title: 'Document post-quantum TLS security policies for listeners',
+    url: 'https://github.com/terraform-aws-modules/terraform-aws-alb/pull/445',
+    kind: 'Docs',
+  },
+  {
+    repo: 'hashicorp/terraform-provider-aws',
+    title: 'aws_bedrockagentcore_gateway: document required JWT authorizer fields',
+    url: 'https://github.com/hashicorp/terraform-provider-aws/pull/52035',
+    kind: 'Docs',
+  },
+];
+
 export const WRITING = [
   {
     title: 'Private ECS Fargate service-to-service communication via Service Connect Envoy sidecars',
