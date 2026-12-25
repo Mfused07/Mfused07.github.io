@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Portrait from '../components/Portrait.astro';
-import { SITE, STATS, CASES, TIMELINE, TOOLS, CERT, CERT_SAA, EDUCATION, PROJECT, TOOL, OSS, WRITING, PUBLICATION, IN_PROGRESS } from '../lib/site';
+import { SITE, STATS, CASES, TIMELINE, TOOLS, CERT, CERT_SAA, EDUCATION, PROJECT, BUILT_TOOLS, OSS, WRITING, PUBLICATION, IN_PROGRESS } from '../lib/site';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -121,7 +121,7 @@ const jsonLd = {
     </section>
 
     <section class="pt-16 sm:pt-24" aria-labelledby="project">
-      <SectionHeading index="02" title="Built solo" id="project" href={SITE.github} linkLabel="github" count={2} />
+      <SectionHeading index="02" title="Built solo" id="project" href={SITE.github} linkLabel="github" count={1 + BUILT_TOOLS.length} />
       <article class="reveal panel relative p-6 sm:p-8">
         <span class="absolute left-0 top-8 bottom-8 w-[2px] bg-accent" aria-hidden="true"></span>
         <div class="flex items-center gap-2.5 mb-3 font-mono text-xs text-faint flex-wrap">
@@ -143,28 +143,32 @@ const jsonLd = {
           <a href={PROJECT.url} target="_blank" rel="noopener" class="btn-primary">Try AccessPeek <span aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="reveal panel relative p-6 sm:p-8 mt-4">
-        <span class="absolute left-0 top-8 bottom-8 w-[2px] bg-accent" aria-hidden="true"></span>
-        <div class="flex items-center gap-2.5 mb-3 font-mono text-xs text-faint flex-wrap">
-          <span class="chip">Open source · MIT</span>
-          <span class="status" data-status="Patched">v0.1.0 released</span>
-        </div>
-        <h3 class="text-2xl sm:text-3xl font-semibold text-fg tracking-tight">
-          <a href={TOOL.url} target="_blank" rel="noopener" class="hover:text-accent transition-colors">{TOOL.name}</a>
-        </h3>
-        <p class="mt-1 font-mono text-xs text-accent">{TOOL.tagline}</p>
-        <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">{TOOL.summary}</p>
-        <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Highlights">
-          {TOOL.highlights.map((h) => <li class="chip normal-case tracking-normal text-fg">{h}</li>)}
-        </ul>
-        <ul class="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-2xs text-faint" aria-label="Stack">
-          {TOOL.stack.map((t) => <li>{t}</li>)}
-        </ul>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a href={TOOL.url} target="_blank" rel="noopener" class="btn-primary">View on GitHub <span aria-hidden="true">↗</span></a>
-          <a href={TOOL.release} target="_blank" rel="noopener" class="btn-ghost">v0.1.0 release <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
+      {
+        BUILT_TOOLS.map((t) => (
+          <article class="reveal panel relative p-6 sm:p-8 mt-4">
+            <span class="absolute left-0 top-8 bottom-8 w-[2px] bg-accent" aria-hidden="true"></span>
+            <div class="flex items-center gap-2.5 mb-3 font-mono text-xs text-faint flex-wrap">
+              <span class="chip">Open source · MIT</span>
+              <span class="status" data-status="Patched">{t.version} released</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-semibold text-fg tracking-tight">
+              <a href={t.url} target="_blank" rel="noopener" class="hover:text-accent transition-colors">{t.name}</a>
+            </h3>
+            <p class="mt-1 font-mono text-xs text-accent">{t.tagline}</p>
+            <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">{t.summary}</p>
+            <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Highlights">
+              {t.highlights.map((h) => <li class="chip normal-case tracking-normal text-fg">{h}</li>)}
+            </ul>
+            <ul class="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-2xs text-faint" aria-label="Stack">
+              {t.stack.map((x) => <li>{x}</li>)}
+            </ul>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href={t.url} target="_blank" rel="noopener" class="btn-primary">View on GitHub <span aria-hidden="true">↗</span></a>
+              <a href={t.release} target="_blank" rel="noopener" class="btn-ghost">{t.version} release <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        ))
+      }
     </section>
 
     <section class="pt-16 sm:pt-24" aria-labelledby="oss">
