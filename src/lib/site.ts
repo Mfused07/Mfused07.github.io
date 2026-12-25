@@ -201,7 +201,7 @@ export const WRITING = [
 export const PUBLICATION = {
   title: 'Voting Neural Network (VNN) for Endoscopic Image Segmentation',
   venue: 'IEEE, ICETST 2022',
-  url: 'https://www.researchgate.net/publication/365110328_Voting_Neural_Network_VNN_for_Endoscopic_Image_Segmentation',
+  url: 'https://ieeexplore.ieee.org/document/9922943/',
 };
 
 export const IN_PROGRESS = ['Kubernetes certification (in progress)'];
