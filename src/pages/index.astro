@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Portrait from '../components/Portrait.astro';
-import { SITE, STATS, CASES, TIMELINE, TOOLS, CERT, EARLIER_CERTS, EDUCATION, PROJECT, WRITING, PUBLICATION, IN_PROGRESS } from '../lib/site';
+import { SITE, STATS, CASES, TIMELINE, TOOLS, CERT, CERT_SAA, EARLIER_CERTS, EDUCATION, PROJECT, WRITING, PUBLICATION, IN_PROGRESS } from '../lib/site';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -12,7 +12,7 @@ const jsonLd = {
   jobTitle: 'Site Reliability / DevOps Engineer',
   url: Astro.site?.toString(),
   email: `mailto:${SITE.email}`,
-  sameAs: [SITE.github, SITE.linkedin, SITE.medium, CERT.url],
+  sameAs: [SITE.github, SITE.linkedin, SITE.medium, CERT.url, CERT_SAA.url],
   hasCredential: { '@type': 'EducationalOccupationalCredential', name: CERT.name, url: CERT.url },
   knowsAbout: ['AWS', 'Terraform', 'PostgreSQL', 'Amazon ECS', 'CI/CD', 'Observability', 'Python', 'Amazon Bedrock'],
 };
@@ -222,6 +222,13 @@ const jsonLd = {
             <div>
               <div class="text-sm font-semibold text-fg group-hover:text-accent transition-colors">{CERT.name}</div>
               <div class="font-mono text-xs text-faint">Credly · verify ↗</div>
+            </div>
+          </a>
+          <a href={CERT_SAA.url} target="_blank" rel="noopener" class="mt-4 flex items-center gap-4 group">
+            <img src={CERT_SAA.image} alt="" width="56" height="56" class="w-14 h-14 opacity-80" loading="lazy" />
+            <div>
+              <div class="text-sm font-semibold text-fg group-hover:text-accent transition-colors">{CERT_SAA.name}</div>
+              <div class="font-mono text-xs text-faint">Credly · expired · verify ↗</div>
             </div>
           </a>
           <ul class="mt-4 space-y-1">

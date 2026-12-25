@@ -212,8 +212,13 @@ export const CERT = {
   image: '/images/aws-devops-pro.png',
 };
 
+export const CERT_SAA = {
+  name: 'AWS Certified Solutions Architect – Associate',
+  url: 'https://www.credly.com/badges/e700edc6-19d4-49be-88b9-edd9460bcdb4/public_url',
+  image: '/images/aws-saa.png',
+};
+
 export const EARLIER_CERTS = [
-  { name: 'AWS Solutions Architect – Associate', url: 'https://www.credly.com/badges/e700edc6-19d4-49be-88b9-edd9460bcdb4/public_url' },
   { name: 'AWS Cloud Practitioner', url: 'https://www.credly.com/badges/80401cd4-a02e-46d0-932a-89ab208df253/public_url' },
 ];
 
