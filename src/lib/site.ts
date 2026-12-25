@@ -236,7 +236,7 @@ export const OSS: { repo: string; title: string; url: string; kind: string }[] =
 export const WRITING = [
   {
     title: 'What can this Terraform PR do after merge? Building an IAM permission diff',
-    url: 'https://medium.com/@mubashir1998/b927f6f71a98',
+    url: 'https://medium.com/@mubashir1998/every-terraform-pr-that-touches-iam-leaves-the-reviewer-with-the-same-question-b927f6f71a98',
     date: 'Dec 2026',
     tags: ['Terraform', 'IAM', 'Go'],
   },
