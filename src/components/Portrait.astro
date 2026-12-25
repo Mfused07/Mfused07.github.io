@@ -1,0 +1,14 @@
+---
+import { SITE } from '../lib/site';
+
+interface Props {
+  class?: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const { class: cls = '', loading = 'lazy' } = Astro.props;
+---
+
+<span class={`portrait ${cls}`}>
+  <img src="/images/profile.jpg" alt={`Portrait of ${SITE.name}`} width="600" height="600" loading={loading} decoding="async" />
+</span>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import Portrait from '../components/Portrait.astro';
 import { SITE, STATS, CASES, TIMELINE, TOOLS, CERT, EARLIER_CERTS, EDUCATION, PROJECT, WRITING, PUBLICATION, IN_PROGRESS } from '../lib/site';
 
 const jsonLd = {
@@ -46,13 +47,16 @@ const jsonLd = {
           </div>
         </div>
 
-        <a href={CERT.url} target="_blank" rel="noopener" class="rise panel group flex lg:flex-col items-center gap-4 p-4 lg:w-56 hover:border-accent transition-colors" style="--d:3" aria-label={`Verify ${CERT.name} on Credly`}>
-          <img src={CERT.image} alt={CERT.name} width="120" height="120" class="w-20 h-20 lg:w-32 lg:h-32" loading="eager" />
-          <div class="min-w-0 lg:text-center">
-            <div class="text-sm font-semibold text-fg leading-snug">AWS Certified DevOps Engineer – Professional</div>
-            <div class="mt-1 font-mono text-xs text-accent">verify on Credly ↗</div>
-          </div>
-        </a>
+        <aside class="rise flex lg:flex-col items-center lg:items-stretch gap-4 lg:w-56" aria-label="Identity" style="--d:2">
+          <Portrait class="w-28 h-28 sm:w-32 sm:h-32 lg:w-56 lg:h-56 rounded-md border border-line-strong shrink-0" loading="eager" />
+          <a href={CERT.url} target="_blank" rel="noopener" class="panel group flex items-center gap-3 p-3 hover:border-accent transition-colors min-w-0" aria-label={`Verify ${CERT.name} on Credly`}>
+            <img src={CERT.image} alt="" width="48" height="48" class="w-12 h-12 shrink-0" loading="eager" />
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-fg leading-snug">AWS Certified DevOps Engineer – Professional</div>
+              <div class="mt-0.5 font-mono text-2xs text-accent">verify on Credly ↗</div>
+            </div>
+          </a>
+        </aside>
       </div>
 
       <dl class="reveal mt-14 sm:mt-16 grid grid-cols-2 sm:grid-cols-4 gap-px bg-line border border-line rounded-md overflow-hidden">

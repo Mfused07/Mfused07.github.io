@@ -26,11 +26,11 @@ const nav = [
 
     <nav class="flex items-center gap-1 sm:gap-2 text-sm shrink-0" aria-label="Primary">
       {
-        nav.map((n) => (
+        nav.map((n, i) => (
           <a
             href={n.href}
             aria-current={isActive(n.href) ? 'page' : undefined}
-            class={`nav-link px-2 py-1 rounded transition-colors ${
+            class={`nav-link px-2 py-1 rounded transition-colors ${i > 0 && i < nav.length - 1 ? 'hidden md:inline' : ''} ${
               isActive(n.href) ? 'text-fg' : 'text-muted hover:text-fg'
             }`}
           >
