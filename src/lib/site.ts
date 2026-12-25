@@ -218,10 +218,6 @@ export const CERT_SAA = {
   image: '/images/aws-saa.png',
 };
 
-export const EARLIER_CERTS = [
-  { name: 'AWS Cloud Practitioner', url: 'https://www.credly.com/badges/80401cd4-a02e-46d0-932a-89ab208df253/public_url' },
-];
-
 export const EDUCATION = {
   degree: 'BS Computer Science',
   school: 'FAST-NUCES',
