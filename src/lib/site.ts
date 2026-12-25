@@ -235,6 +235,12 @@ export const OSS: { repo: string; title: string; url: string; kind: string }[] =
 
 export const WRITING = [
   {
+    title: 'What can this Terraform PR do after merge? Building an IAM permission diff',
+    url: 'https://medium.com/@mubashir1998/b927f6f71a98',
+    date: 'Dec 2026',
+    tags: ['Terraform', 'IAM', 'Go'],
+  },
+  {
     title: 'Private ECS Fargate service-to-service communication via Service Connect Envoy sidecars',
     url: 'https://medium.com/@mubashir1998/connecting-ecs-fargate-services-privately-using-aws-service-connect-d0625dbeb134',
     date: 'Jan 2026',
