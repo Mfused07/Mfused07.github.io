@@ -1,40 +1,58 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import { SITE, STATS, CASES, TIMELINE, TOOLS, CERTS } from '../lib/site';
+import { SITE, STATS, CASES, TIMELINE, TOOLS, CERT, EARLIER_CERTS, EDUCATION, PROJECT, WRITING, PUBLICATION, IN_PROGRESS } from '../lib/site';
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: SITE.name,
   alternateName: SITE.handle,
-  jobTitle: 'DevOps / Infrastructure Engineer',
+  jobTitle: 'Site Reliability / DevOps Engineer',
   url: Astro.site?.toString(),
   email: `mailto:${SITE.email}`,
-  sameAs: [SITE.github, SITE.linkedin],
-  knowsAbout: ['AWS', 'Terraform', 'Amazon ECS', 'CI/CD', 'Observability', 'Automation', 'Python', 'Amazon Bedrock'],
+  sameAs: [SITE.github, SITE.linkedin, SITE.medium, CERT.url],
+  hasCredential: { '@type': 'EducationalOccupationalCredential', name: CERT.name, url: CERT.url },
+  knowsAbout: ['AWS', 'Terraform', 'PostgreSQL', 'Amazon ECS', 'CI/CD', 'Observability', 'Python', 'Amazon Bedrock'],
 };
 ---
 
-<BaseLayout title={`${SITE.name} | DevOps & Infrastructure Engineer`} jsonLd={jsonLd}>
+<BaseLayout title={`${SITE.name} | Site Reliability / DevOps Engineer`} jsonLd={jsonLd}>
   <section class="relative overflow-hidden border-b border-line">
     <div class="hero-aurora" aria-hidden="true"></div>
     <div class="absolute inset-0 grid-bg pointer-events-none" aria-hidden="true"></div>
     <div class="relative max-w-site mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-12 sm:pb-16">
-      <p class="label text-accent mb-5 rise" style="--d:0">// devops · infrastructure · reliability</p>
-      <h1 class="rise text-4xl sm:text-5xl lg:text-6xl font-semibold text-fg tracking-[-0.03em] leading-[1.04] mb-6 max-w-4xl" style="--d:1">
-        I build cloud infrastructure that is reproducible, observable and boring to operate.
-      </h1>
-      <p class="rise text-lg sm:text-xl text-muted leading-relaxed max-w-3xl mb-8" style="--d:2">
-        {SITE.name}: DevOps engineer at EON Health, a healthcare SaaS company. I own
-        infrastructure as code, CI/CD, container platforms and observability for a multi-site
-        production estate on AWS, and I automate the toil away.
-      </p>
-      <div class="rise flex flex-wrap gap-3" style="--d:3">
-        <a href="#work" class="btn-primary">Selected work <span aria-hidden="true">→</span></a>
-        <a href={SITE.linkedin} target="_blank" rel="noopener" class="btn-ghost">LinkedIn <span aria-hidden="true">↗</span></a>
-        <a href={SITE.github} target="_blank" rel="noopener" class="btn-ghost">GitHub <span aria-hidden="true">↗</span></a>
-        <a href={`mailto:${SITE.email}`} class="btn-ghost">Email</a>
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-10 lg:gap-16 items-start">
+        <div class="min-w-0">
+          <p class="label text-accent mb-5 rise" style="--d:0">// site reliability · devops · aws</p>
+          <h1 class="rise text-5xl sm:text-6xl lg:text-7xl font-semibold text-fg tracking-[-0.03em] leading-[1.02] mb-4" style="--d:1">
+            {SITE.name}
+          </h1>
+          <p class="rise text-xl sm:text-2xl text-fg/90 font-medium tracking-tight mb-6" style="--d:2">
+            Site Reliability / DevOps Engineer
+          </p>
+          <p class="rise text-lg text-muted leading-relaxed max-w-2xl mb-8" style="--d:3">
+            I build cloud infrastructure that is reproducible, observable and boring to operate.
+            At {SITE.employer} I run AWS infrastructure for a healthcare SaaS serving 60+ client
+            environments under HIPAA and SOC&nbsp;2: infrastructure as code, CI/CD, container
+            platforms, databases and observability.
+          </p>
+          <div class="rise flex flex-wrap gap-3" style="--d:4">
+            <a href="#work" class="btn-primary">Selected work <span aria-hidden="true">→</span></a>
+            <a href={SITE.resume} target="_blank" rel="noopener" class="btn-ghost">Resume (PDF)</a>
+            <a href={SITE.linkedin} target="_blank" rel="noopener" class="btn-ghost">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href={SITE.github} target="_blank" rel="noopener" class="btn-ghost">GitHub <span aria-hidden="true">↗</span></a>
+            <a href={`mailto:${SITE.email}`} class="btn-ghost">Email</a>
+          </div>
+        </div>
+
+        <a href={CERT.url} target="_blank" rel="noopener" class="rise panel group flex lg:flex-col items-center gap-4 p-4 lg:w-56 hover:border-accent transition-colors" style="--d:3" aria-label={`Verify ${CERT.name} on Credly`}>
+          <img src={CERT.image} alt={CERT.name} width="120" height="120" class="w-20 h-20 lg:w-32 lg:h-32" loading="eager" />
+          <div class="min-w-0 lg:text-center">
+            <div class="text-sm font-semibold text-fg leading-snug">AWS Certified DevOps Engineer – Professional</div>
+            <div class="mt-1 font-mono text-xs text-accent">verify on Credly ↗</div>
+          </div>
+        </a>
       </div>
 
       <dl class="reveal mt-14 sm:mt-16 grid grid-cols-2 sm:grid-cols-4 gap-px bg-line border border-line rounded-md overflow-hidden">
@@ -58,7 +76,7 @@ const jsonLd = {
           CASES.map((c, i) => (
             <article class="reveal panel relative p-6 sm:p-8">
               <span class="absolute left-0 top-8 bottom-8 w-[2px] bg-accent" aria-hidden="true"></span>
-              <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_18rem] gap-6 lg:gap-10">
+              <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_17rem] gap-6 lg:gap-10">
                 <div class="min-w-0">
                   <div class="label text-faint mb-2">case {String(i + 1).padStart(2, '0')}</div>
                   <h3 class="text-xl sm:text-2xl font-semibold text-fg tracking-tight leading-snug mb-3">{c.title}</h3>
@@ -76,10 +94,15 @@ const jsonLd = {
                   </ul>
                 </div>
                 <div class="flex flex-col gap-5 lg:border-l lg:border-line lg:pl-8">
-                  <div>
-                    <div class="font-mono text-xs text-accent mb-2">impact</div>
-                    <p class="text-base text-fg leading-relaxed">{c.impact}</p>
-                  </div>
+                  <dl class="grid grid-cols-2 lg:grid-cols-1 gap-4">
+                    {c.metrics.map(([n, l]) => (
+                      <div>
+                        <dd class="font-mono text-2xl sm:text-3xl text-accent tracking-tight leading-none">{n}</dd>
+                        <dt class="label mt-1.5">{l}</dt>
+                      </div>
+                    ))}
+                  </dl>
+                  <p class="text-sm text-fg leading-relaxed">{c.impact}</p>
                   <ul class="flex flex-wrap gap-1.5 mt-auto" aria-label="Stack">
                     {c.stack.map((s) => (
                       <li class="chip normal-case tracking-normal">{s}</li>
@@ -93,23 +116,65 @@ const jsonLd = {
       </div>
     </section>
 
+    <section class="pt-16 sm:pt-24" aria-labelledby="project">
+      <SectionHeading index="02" title="Built solo" id="project" href={PROJECT.url} linkLabel="accesspeek.com" />
+      <article class="reveal panel relative p-6 sm:p-8">
+        <span class="absolute left-0 top-8 bottom-8 w-[2px] bg-accent" aria-hidden="true"></span>
+        <div class="flex items-center gap-2.5 mb-3 font-mono text-xs text-faint flex-wrap">
+          <span class="chip">Founder · solo build</span>
+          <span class="status" data-status="Public">live</span>
+        </div>
+        <h3 class="text-2xl sm:text-3xl font-semibold text-fg tracking-tight">
+          <a href={PROJECT.url} target="_blank" rel="noopener" class="hover:text-accent transition-colors">{PROJECT.name}</a>
+        </h3>
+        <p class="mt-1 font-mono text-xs text-accent">{PROJECT.tagline}</p>
+        <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">{PROJECT.summary}</p>
+        <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Highlights">
+          {PROJECT.highlights.map((h) => <li class="chip normal-case tracking-normal text-fg">{h}</li>)}
+        </ul>
+        <ul class="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-2xs text-faint" aria-label="Stack">
+          {PROJECT.stack.map((t) => <li>{t}</li>)}
+        </ul>
+        <div class="mt-6">
+          <a href={PROJECT.url} target="_blank" rel="noopener" class="btn-primary">Try AccessPeek <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="pt-16 sm:pt-24" aria-labelledby="writing">
+      <SectionHeading index="03" title="Writing" id="writing" href={SITE.medium} linkLabel="medium" count={WRITING.length} />
+      <ul class="border-t border-line">
+        {
+          WRITING.map((w) => (
+            <li class="reveal border-b border-line">
+              <a href={w.url} target="_blank" rel="noopener" class="group flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 py-4">
+                <span class="font-mono text-xs text-faint w-20 shrink-0">{w.date}</span>
+                <span class="text-sm sm:text-base text-fg group-hover:text-accent transition-colors flex-1">{w.title}</span>
+                <span class="font-mono text-2xs text-faint">{w.tags.join(' · ')}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
     <section class="pt-16 sm:pt-24" aria-labelledby="experience">
-      <SectionHeading index="02" title="Experience" id="experience" />
+      <SectionHeading index="04" title="Experience" id="experience" />
       <div class="reveal mb-8 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
         <div>
-          <span class="text-lg font-semibold text-fg">DevOps Engineer</span>
-          <span class="text-muted"> · EON Health</span>
+          <span class="text-lg font-semibold text-fg">{SITE.employer}</span>
+          <span class="text-muted"> · Aug 2022 – present · remote for US teams</span>
         </div>
-        <span class="font-mono text-xs text-faint">healthcare SaaS · AWS · multi-account, multi-site</span>
+        <span class="font-mono text-xs text-faint">healthcare SaaS · HIPAA · SOC 2 · AWS</span>
       </div>
       <ol class="relative border-l border-line ml-2 space-y-10">
         {
           TIMELINE.map((t) => (
             <li class="reveal pl-8 relative">
               <span class="absolute -left-[5px] top-2 w-[9px] h-[9px] rounded-full bg-accent" aria-hidden="true"></span>
-              <div class="flex items-baseline gap-3 mb-3">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-3">
                 <span class="font-mono text-lg text-fg">{t.year}</span>
-                {t.prs && <span class="font-mono text-xs text-faint">{t.prs}</span>}
+                {t.title && <span class="text-sm font-semibold text-accent">{t.title}</span>}
               </div>
               <ul class="space-y-1.5">
                 {t.items.map((i) => (
@@ -126,7 +191,7 @@ const jsonLd = {
     </section>
 
     <section class="pt-16 sm:pt-24" aria-labelledby="toolbox">
-      <SectionHeading index="03" title="Toolbox" id="toolbox" />
+      <SectionHeading index="05" title="Toolbox" id="toolbox" />
       <div class="space-y-6">
         {
           TOOLS.map((t) => (
@@ -141,31 +206,60 @@ const jsonLd = {
           ))
         }
       </div>
-      <div class="reveal mt-10 grid grid-cols-1 md:grid-cols-2 gap-px bg-line border border-line rounded-md overflow-hidden">
-        <div class="bg-bg p-5">
-          <div class="label mb-3">certifications</div>
+    </section>
+
+    <section class="pt-16 sm:pt-24" aria-labelledby="credentials">
+      <SectionHeading index="06" title="Credentials" id="credentials" />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-line border border-line rounded-md overflow-hidden">
+        <div class="reveal bg-bg p-6">
+          <div class="label mb-4">certifications</div>
+          <a href={CERT.url} target="_blank" rel="noopener" class="flex items-center gap-4 group">
+            <img src={CERT.image} alt="" width="56" height="56" class="w-14 h-14" loading="lazy" />
+            <div>
+              <div class="text-sm font-semibold text-fg group-hover:text-accent transition-colors">{CERT.name}</div>
+              <div class="font-mono text-xs text-faint">Credly · verify ↗</div>
+            </div>
+          </a>
+          <ul class="mt-4 space-y-1">
+            {IN_PROGRESS.map((c) => <li class="text-sm text-muted flex gap-2"><span class="text-accent font-mono" aria-hidden="true">›</span><span>{c}</span></li>)}
+          </ul>
+          <p class="mt-5 text-xs text-faint">
+            Earlier:
+            {EARLIER_CERTS.map((c, i) => (
+              <>{i > 0 && ', '}<a href={c.url} target="_blank" rel="noopener" class="hover:text-fg underline decoration-line underline-offset-2">{c.name}</a></>
+            ))}
+            (expired)
+          </p>
+        </div>
+        <div class="reveal bg-bg p-6">
+          <div class="label mb-4">education</div>
+          <div class="text-sm font-semibold text-fg">{EDUCATION.degree}, {EDUCATION.school}</div>
+          <div class="font-mono text-xs text-faint mb-3">{EDUCATION.year}</div>
           <ul class="space-y-1.5">
-            {CERTS.map((c) => (
-              <li class="text-sm text-fg">{c}</li>
+            {EDUCATION.notes.map((n) => (
+              <li class="text-sm text-muted leading-relaxed flex gap-2"><span class="text-accent font-mono" aria-hidden="true">›</span><span>{n}</span></li>
             ))}
           </ul>
-        </div>
-        <div class="bg-bg p-5">
-          <div class="label mb-3">education</div>
-          <p class="text-sm text-fg">Computer Science, FAST-NUCES</p>
+          <a href={EDUCATION.fyp} target="_blank" rel="noopener" class="arrow-link mt-3 inline-block font-mono text-xs text-muted hover:text-fg transition-colors">project repo <span aria-hidden="true">↗</span></a>
+          <div class="label mt-6 mb-2">publication</div>
+          <a href={PUBLICATION.url} target="_blank" rel="noopener" class="group block">
+            <span class="text-sm font-semibold text-fg group-hover:text-accent transition-colors">“{PUBLICATION.title}”</span>
+            <span class="block font-mono text-xs text-faint mt-1">{PUBLICATION.venue} · ResearchGate ↗</span>
+          </a>
         </div>
       </div>
     </section>
 
     <section class="pt-16 sm:pt-24" aria-labelledby="contact">
-      <SectionHeading index="04" title="Contact" id="contact" />
+      <SectionHeading index="07" title="Contact" id="contact" />
       <div class="reveal panel p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         <div>
           <div class="text-lg font-semibold text-fg mb-1">Happy to talk infrastructure, SRE and platform engineering.</div>
-          <p class="text-sm text-muted leading-relaxed max-w-xl">Email is the fastest way to reach me.</p>
+          <p class="text-sm text-muted leading-relaxed max-w-xl">Remote from Pakistan (UTC+5), working with US teams. Email is the fastest way to reach me.</p>
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">
           <a href={`mailto:${SITE.email}`} class="btn-primary">{SITE.email}</a>
+          <a href={SITE.resume} target="_blank" rel="noopener" class="btn-ghost">Resume (PDF)</a>
           <a href={SITE.linkedin} target="_blank" rel="noopener" class="btn-ghost">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
