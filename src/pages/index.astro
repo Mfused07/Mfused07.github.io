@@ -1,77 +1,48 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import { SITE, AREAS, TOOLS, PROJECTS, CERTS } from '../lib/site';
+import { SITE, STATS, CASES, TIMELINE, TOOLS, CERTS } from '../lib/site';
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: SITE.name,
   alternateName: SITE.handle,
-  jobTitle: 'DevOps Engineer',
+  jobTitle: 'DevOps / Infrastructure Engineer',
   url: Astro.site?.toString(),
   email: `mailto:${SITE.email}`,
   sameAs: [SITE.github, SITE.linkedin],
-  knowsAbout: ['AWS', 'Terraform', 'Amazon ECS', 'CI/CD', 'Monitoring and alerting', 'ChatOps', 'Python'],
+  knowsAbout: ['AWS', 'Terraform', 'Amazon ECS', 'CI/CD', 'Observability', 'Automation', 'Python', 'Amazon Bedrock'],
 };
-
-const focus = [
-  ['Cloud', 'AWS'],
-  ['IaC', 'Terraform'],
-  ['Delivery', 'CI/CD + containers'],
-  ['Ops', 'Monitoring + automation'],
-];
 ---
 
-<BaseLayout title={`${SITE.name}: DevOps engineer`} jsonLd={jsonLd}>
+<BaseLayout title={`${SITE.name} | DevOps & Infrastructure Engineer`} jsonLd={jsonLd}>
   <section class="relative overflow-hidden border-b border-line">
     <div class="hero-aurora" aria-hidden="true"></div>
     <div class="absolute inset-0 grid-bg pointer-events-none" aria-hidden="true"></div>
-    <div class="relative max-w-site mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-12 sm:pb-16">
-      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-10 lg:gap-16 items-start">
-        <div class="min-w-0">
-          <p class="label text-accent mb-5 rise" style="--d:0">// devops · cloud infrastructure · automation</p>
-          <h1 class="rise text-4xl sm:text-5xl lg:text-6xl font-semibold text-fg tracking-[-0.03em] leading-[1.02] mb-6" style="--d:1">
-            {SITE.name}
-          </h1>
-          <p class="rise text-lg sm:text-xl text-muted leading-relaxed max-w-2xl mb-4" style="--d:2">
-            DevOps engineer. I build and run cloud infrastructure on AWS with Terraform, containers
-            and CI/CD, and I automate the routine work so teams can ship safely.
-          </p>
-          <p class="rise text-base text-faint leading-relaxed max-w-2xl mb-8" style="--d:3">
-            Currently running production infrastructure for a healthcare SaaS platform that serves
-            many client environments.
-          </p>
-          <div class="rise flex flex-wrap gap-3" style="--d:4">
-            <a href="#work" class="btn-primary">What I do <span aria-hidden="true">→</span></a>
-            <a href="#projects" class="btn-ghost">Projects</a>
-            <a href={SITE.linkedin} target="_blank" rel="noopener" class="btn-ghost">LinkedIn <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-
-        <aside class="rise lg:w-60" aria-label="Identity" style="--d:2">
-          <div class="panel p-4">
-            <pre class="font-mono text-xs leading-relaxed text-muted whitespace-pre-wrap"><span class="text-accent">$</span> whoami
-<span class="text-fg">{SITE.handle}</span>
-
-<span class="text-accent">$</span> terraform plan
-<span class="text-fg">No changes.</span></pre>
-          </div>
-          <dl class="font-mono text-xs space-y-1.5 mt-4">
-            <div class="flex gap-3"><dt class="text-faint w-14 shrink-0">role</dt><dd class="text-fg">{SITE.role}</dd></div>
-            <div class="flex gap-3"><dt class="text-faint w-14 shrink-0">base</dt><dd class="text-fg">{SITE.location}</dd></div>
-            <div class="flex gap-3"><dt class="text-faint w-14 shrink-0">github</dt><dd class="min-w-0"><a href={SITE.github} target="_blank" rel="noopener" class="text-fg hover:text-accent transition-colors">Mfused07</a></dd></div>
-            <div class="flex gap-3"><dt class="text-faint w-14 shrink-0">contact</dt><dd class="min-w-0"><a href={`mailto:${SITE.email}`} class="text-fg hover:text-accent transition-colors">email</a></dd></div>
-          </dl>
-        </aside>
+    <div class="relative max-w-site mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-12 sm:pb-16">
+      <p class="label text-accent mb-5 rise" style="--d:0">// devops · infrastructure · reliability</p>
+      <h1 class="rise text-4xl sm:text-5xl lg:text-6xl font-semibold text-fg tracking-[-0.03em] leading-[1.04] mb-6 max-w-4xl" style="--d:1">
+        I build cloud infrastructure that is reproducible, observable and boring to operate.
+      </h1>
+      <p class="rise text-lg sm:text-xl text-muted leading-relaxed max-w-3xl mb-8" style="--d:2">
+        {SITE.name}: DevOps engineer at EON Health, a healthcare SaaS company. I own
+        infrastructure as code, CI/CD, container platforms and observability for a multi-site
+        production estate on AWS, and I automate the toil away.
+      </p>
+      <div class="rise flex flex-wrap gap-3" style="--d:3">
+        <a href="#work" class="btn-primary">Selected work <span aria-hidden="true">→</span></a>
+        <a href={SITE.linkedin} target="_blank" rel="noopener" class="btn-ghost">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href={SITE.github} target="_blank" rel="noopener" class="btn-ghost">GitHub <span aria-hidden="true">↗</span></a>
+        <a href={`mailto:${SITE.email}`} class="btn-ghost">Email</a>
       </div>
 
-      <dl class="reveal mt-12 sm:mt-16 grid grid-cols-2 sm:grid-cols-4 gap-px bg-line border border-line rounded-md overflow-hidden">
+      <dl class="reveal mt-14 sm:mt-16 grid grid-cols-2 sm:grid-cols-4 gap-px bg-line border border-line rounded-md overflow-hidden">
         {
-          focus.map(([k, v]) => (
-            <div class="bg-bg p-4">
-              <dt class="label mb-1">{k}</dt>
-              <dd class="font-mono text-base sm:text-lg text-fg">{v}</dd>
+          STATS.map(([n, l]) => (
+            <div class="bg-bg p-5">
+              <dd class="font-mono text-3xl sm:text-4xl text-fg tabular-nums tracking-tight">{n}</dd>
+              <dt class="label mt-2">{l}</dt>
             </div>
           ))
         }
@@ -80,29 +51,82 @@ const focus = [
   </section>
 
   <div class="max-w-site mx-auto px-4 sm:px-6">
-    <section class="pt-14 sm:pt-20" aria-labelledby="work">
-      <SectionHeading index="01" title="What I do" id="work" count={AREAS.length} />
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line rounded-md overflow-hidden">
+    <section class="pt-16 sm:pt-24" aria-labelledby="work">
+      <SectionHeading index="01" title="Selected work" id="work" count={CASES.length} />
+      <div class="space-y-4">
         {
-          AREAS.map((a) => (
-            <div class="reveal bg-bg p-5">
-              <div class="font-mono text-xs text-fg mb-3">{a.title}</div>
-              <ul class="space-y-2">
-                {a.items.map((i) => (
+          CASES.map((c, i) => (
+            <article class="reveal panel relative p-6 sm:p-8">
+              <span class="absolute left-0 top-8 bottom-8 w-[2px] bg-accent" aria-hidden="true"></span>
+              <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_18rem] gap-6 lg:gap-10">
+                <div class="min-w-0">
+                  <div class="label text-faint mb-2">case {String(i + 1).padStart(2, '0')}</div>
+                  <h3 class="text-xl sm:text-2xl font-semibold text-fg tracking-tight leading-snug mb-3">{c.title}</h3>
+                  <p class="text-sm sm:text-base text-muted leading-relaxed mb-5">
+                    <span class="font-mono text-xs text-faint mr-2">problem</span>{c.problem}
+                  </p>
+                  <div class="font-mono text-xs text-faint mb-2">what i built</div>
+                  <ul class="space-y-2">
+                    {c.built.map((b) => (
+                      <li class="text-sm text-muted leading-relaxed flex gap-2">
+                        <span class="text-accent font-mono" aria-hidden="true">›</span>
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="flex flex-col gap-5 lg:border-l lg:border-line lg:pl-8">
+                  <div>
+                    <div class="font-mono text-xs text-accent mb-2">impact</div>
+                    <p class="text-base text-fg leading-relaxed">{c.impact}</p>
+                  </div>
+                  <ul class="flex flex-wrap gap-1.5 mt-auto" aria-label="Stack">
+                    {c.stack.map((s) => (
+                      <li class="chip normal-case tracking-normal">{s}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="pt-16 sm:pt-24" aria-labelledby="experience">
+      <SectionHeading index="02" title="Experience" id="experience" />
+      <div class="reveal mb-8 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+        <div>
+          <span class="text-lg font-semibold text-fg">DevOps Engineer</span>
+          <span class="text-muted"> · EON Health</span>
+        </div>
+        <span class="font-mono text-xs text-faint">healthcare SaaS · AWS · multi-account, multi-site</span>
+      </div>
+      <ol class="relative border-l border-line ml-2 space-y-10">
+        {
+          TIMELINE.map((t) => (
+            <li class="reveal pl-8 relative">
+              <span class="absolute -left-[5px] top-2 w-[9px] h-[9px] rounded-full bg-accent" aria-hidden="true"></span>
+              <div class="flex items-baseline gap-3 mb-3">
+                <span class="font-mono text-lg text-fg">{t.year}</span>
+                {t.prs && <span class="font-mono text-xs text-faint">{t.prs}</span>}
+              </div>
+              <ul class="space-y-1.5">
+                {t.items.map((i) => (
                   <li class="text-sm text-muted leading-relaxed flex gap-2">
                     <span class="text-accent font-mono" aria-hidden="true">›</span>
                     <span>{i}</span>
                   </li>
                 ))}
               </ul>
-            </div>
+            </li>
           ))
         }
-      </div>
+      </ol>
     </section>
 
-    <section class="pt-16 sm:pt-20" aria-labelledby="toolbox">
-      <SectionHeading index="02" title="Toolbox" id="toolbox" />
+    <section class="pt-16 sm:pt-24" aria-labelledby="toolbox">
+      <SectionHeading index="03" title="Toolbox" id="toolbox" />
       <div class="space-y-6">
         {
           TOOLS.map((t) => (
@@ -117,60 +141,33 @@ const focus = [
           ))
         }
       </div>
-    </section>
-
-    <section class="pt-16 sm:pt-20" aria-labelledby="projects">
-      <SectionHeading index="03" title="Side projects" id="projects" href={SITE.github} linkLabel="github" count={PROJECTS.length} />
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {
-          PROJECTS.map((p) => (
-            <article class="reveal panel relative p-5 sm:p-6 flex flex-col">
-              <div class="flex items-center gap-2.5 mb-3 font-mono text-xs text-faint">
-                <span class="chip">Author</span>
-                <span class="text-muted">{p.language}</span>
-              </div>
-              <h3 class="text-lg font-semibold text-fg tracking-tight leading-snug">
-                <a href={p.repo} target="_blank" rel="noopener" class="hover:text-accent transition-colors">{p.title}</a>
-              </h3>
-              <p class="mt-2 text-sm text-muted leading-relaxed flex-1">{p.summary}</p>
-              <div class="mt-5">
-                <a href={p.repo} target="_blank" rel="noopener" class="btn-ghost">Repo <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </section>
-
-    <section class="pt-16 sm:pt-20" aria-labelledby="background">
-      <SectionHeading index="04" title="Background" id="background" />
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-line border border-line rounded-md overflow-hidden">
-        <div class="reveal bg-bg p-5">
-          <div class="font-mono text-xs text-fg mb-3">Certifications</div>
-          <ul class="space-y-2">
+      <div class="reveal mt-10 grid grid-cols-1 md:grid-cols-2 gap-px bg-line border border-line rounded-md overflow-hidden">
+        <div class="bg-bg p-5">
+          <div class="label mb-3">certifications</div>
+          <ul class="space-y-1.5">
             {CERTS.map((c) => (
-              <li class="text-sm text-muted flex gap-2"><span class="text-accent font-mono" aria-hidden="true">›</span><span>{c}</span></li>
+              <li class="text-sm text-fg">{c}</li>
             ))}
           </ul>
         </div>
-        <div class="reveal bg-bg p-5">
-          <div class="font-mono text-xs text-fg mb-3">Education</div>
-          <p class="text-sm text-muted flex gap-2"><span class="text-accent font-mono" aria-hidden="true">›</span><span>Computer Science, FAST-NUCES</span></p>
+        <div class="bg-bg p-5">
+          <div class="label mb-3">education</div>
+          <p class="text-sm text-fg">Computer Science, FAST-NUCES</p>
         </div>
       </div>
     </section>
 
-    <section class="pt-16 sm:pt-20" aria-labelledby="contact">
-      <SectionHeading index="05" title="Contact" id="contact" />
-      <div class="reveal panel p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <section class="pt-16 sm:pt-24" aria-labelledby="contact">
+      <SectionHeading index="04" title="Contact" id="contact" />
+      <div class="reveal panel p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         <div>
-          <div class="font-mono text-sm text-fg mb-1">Let's talk</div>
-          <p class="text-sm text-muted leading-relaxed max-w-xl">
-            Open to conversations about DevOps, cloud infrastructure and platform work. Email is
-            the most reliable channel.
-          </p>
+          <div class="text-lg font-semibold text-fg mb-1">Happy to talk infrastructure, SRE and platform engineering.</div>
+          <p class="text-sm text-muted leading-relaxed max-w-xl">Email is the fastest way to reach me.</p>
         </div>
-        <a href={`mailto:${SITE.email}`} class="btn-ghost shrink-0">{SITE.email}</a>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href={`mailto:${SITE.email}`} class="btn-primary">{SITE.email}</a>
+          <a href={SITE.linkedin} target="_blank" rel="noopener" class="btn-ghost">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
   </div>
