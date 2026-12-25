@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+---
+
+<BaseLayout title={`404 | ${SITE.name}`} description="Page not found.">
+  <div class="max-w-site mx-auto px-4 sm:px-6 py-24">
+    <pre class="font-mono text-xs sm:text-sm text-faint mb-10 overflow-x-auto"><span class="text-muted">$</span> curl -sI <span id="nf-path" class="text-fg">{Astro.url.pathname}</span>
+HTTP/2 <span class="text-accent">404</span> Not Found
+content-type: text/html; charset=utf-8</pre>
+
+    <h1 class="text-3xl sm:text-4xl font-semibold text-fg tracking-tight mb-4">That page doesn't exist.</h1>
+    <p class="text-muted leading-relaxed max-w-xl mb-8">The link is wrong or the page moved.</p>
+
+    <div class="flex flex-wrap gap-3">
+      <a href="/" class="btn-primary">home</a>
+      <a href={`mailto:${SITE.email}`} class="btn-ghost">email</a>
+    </div>
+  </div>
+
+  <script>
+    const el = document.getElementById('nf-path');
+    if (el) el.textContent = location.pathname;
+  </script>
+</BaseLayout>
